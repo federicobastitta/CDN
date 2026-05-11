@@ -1,0 +1,1207 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Propuesta Bastitta × Clínica del Niño Quilmes</title>
+  <meta name="description" content="Propuesta estratégica para conducción de policonsultorios externos, gestión comercial médica, derivación diagnóstica e internación." />
+
+  <style>
+    :root{
+      --blue:#173791;
+      --blue-2:#2554c7;
+      --blue-3:#4A7BD0;
+      --ink:#0d172a;
+      --muted:#637083;
+      --soft:#eef3ff;
+      --line:rgba(23,55,145,.16);
+      --white:#ffffff;
+      --dark:#08122d;
+      --green:#00a676;
+      --shadow:0 22px 70px rgba(10,25,70,.16);
+      --radius:28px;
+      --max:1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(74,123,208,.28), transparent 34rem),
+        linear-gradient(180deg,#f8fbff 0%,#ffffff 44%,#f3f6fd 100%);
+      line-height:1.45;
+    }
+
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(var(--max), calc(100% - 32px)); margin-inline:auto}
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter:blur(18px);
+      background:rgba(255,255,255,.82);
+      border-bottom:1px solid rgba(23,55,145,.1);
+    }
+
+    .nav{
+      min-height:72px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:800;
+      color:var(--blue);
+      letter-spacing:-.03em;
+    }
+
+    .brand-mark{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--blue),var(--blue-3));
+      box-shadow:0 12px 28px rgba(23,55,145,.26);
+      display:grid;
+      place-items:center;
+      color:white;
+      font-weight:900;
+    }
+
+    .nav-links{
+      display:none;
+      align-items:center;
+      gap:20px;
+      color:#30405f;
+      font-size:14px;
+      font-weight:650;
+    }
+
+    .nav-cta{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:42px;
+      padding:0 16px;
+      border-radius:999px;
+      color:white;
+      background:var(--blue);
+      font-size:14px;
+      font-weight:800;
+      box-shadow:0 14px 28px rgba(23,55,145,.22);
+    }
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+      padding:64px 0 40px;
+    }
+
+    .hero-grid{
+      display:grid;
+      gap:28px;
+      align-items:center;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      width:max-content;
+      max-width:100%;
+      color:var(--blue);
+      background:rgba(23,55,145,.08);
+      border:1px solid rgba(23,55,145,.12);
+      border-radius:999px;
+      padding:9px 13px;
+      font-size:13px;
+      font-weight:850;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+
+    .dot{
+      width:8px;
+      height:8px;
+      border-radius:999px;
+      background:var(--green);
+      box-shadow:0 0 0 8px rgba(0,166,118,.12);
+    }
+
+    h1{
+      margin:18px 0 16px;
+      font-size:clamp(38px, 9vw, 86px);
+      line-height:.94;
+      letter-spacing:-.075em;
+      color:#071436;
+    }
+
+    .lead{
+      margin:0;
+      max-width:720px;
+      font-size:clamp(18px, 2.7vw, 25px);
+      color:#33415f;
+      letter-spacing:-.035em;
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:28px;
+    }
+
+    .btn{
+      min-height:52px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      border-radius:999px;
+      padding:0 20px;
+      font-weight:850;
+      letter-spacing:-.02em;
+      border:1px solid transparent;
+    }
+
+    .btn.primary{
+      color:white;
+      background:var(--blue);
+      box-shadow:0 20px 38px rgba(23,55,145,.25);
+    }
+
+    .btn.secondary{
+      color:var(--blue);
+      background:white;
+      border-color:rgba(23,55,145,.16);
+      box-shadow:0 14px 30px rgba(10,25,70,.08);
+    }
+
+    .hero-panel{
+      position:relative;
+      min-height:420px;
+      border-radius:36px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.03)),
+        linear-gradient(135deg, #071436, var(--blue) 55%, #4A7BD0);
+      overflow:hidden;
+      color:white;
+      padding:26px;
+      box-shadow:var(--shadow);
+      isolation:isolate;
+    }
+
+    .hero-panel:before{
+      content:"";
+      position:absolute;
+      inset:auto -35% -42% auto;
+      width:420px;
+      height:420px;
+      background:rgba(255,255,255,.16);
+      border-radius:50%;
+      filter:blur(4px);
+      z-index:-1;
+      animation:float 8s ease-in-out infinite alternate;
+    }
+
+    .hero-panel:after{
+      content:"";
+      position:absolute;
+      inset:22px;
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:28px;
+      pointer-events:none;
+    }
+
+    .panel-label{
+      color:rgba(255,255,255,.72);
+      font-weight:750;
+      text-transform:uppercase;
+      letter-spacing:.11em;
+      font-size:12px;
+    }
+
+    .panel-title{
+      margin:16px 0 0;
+      max-width:420px;
+      font-size:clamp(30px, 7vw, 52px);
+      line-height:.96;
+      letter-spacing:-.06em;
+      font-weight:900;
+    }
+
+    .split-card{
+      position:absolute;
+      left:20px;
+      right:20px;
+      bottom:20px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      overflow:hidden;
+      border-radius:24px;
+      background:rgba(255,255,255,.96);
+      color:var(--ink);
+      box-shadow:0 24px 60px rgba(0,0,0,.2);
+    }
+
+    .split-card div{
+      padding:18px;
+    }
+
+    .split-card b{
+      display:block;
+      font-size:36px;
+      line-height:1;
+      letter-spacing:-.06em;
+      color:var(--blue);
+    }
+
+    .split-card span{
+      display:block;
+      margin-top:8px;
+      color:#5b6680;
+      font-weight:700;
+      font-size:13px;
+    }
+
+    .split-card div:first-child{
+      border-right:1px solid rgba(23,55,145,.12);
+    }
+
+    section{padding:56px 0}
+
+    .section-head{
+      display:grid;
+      gap:12px;
+      margin-bottom:26px;
+    }
+
+    .kicker{
+      color:var(--blue);
+      font-size:13px;
+      font-weight:900;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+    }
+
+    h2{
+      margin:0;
+      font-size:clamp(32px, 6vw, 58px);
+      line-height:.98;
+      letter-spacing:-.065em;
+      color:#071436;
+    }
+
+    .section-copy{
+      margin:0;
+      max-width:760px;
+      color:#465472;
+      font-size:clamp(16px, 2vw, 20px);
+      letter-spacing:-.025em;
+    }
+
+    .grid{
+      display:grid;
+      gap:16px;
+    }
+
+    .grid.two{grid-template-columns:1fr}
+    .grid.three{grid-template-columns:1fr}
+    .grid.four{grid-template-columns:1fr}
+
+    .card{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.82);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:0 18px 48px rgba(10,25,70,.07);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card.dark{
+      color:white;
+      background:
+        radial-gradient(circle at top right, rgba(74,123,208,.45), transparent 22rem),
+        linear-gradient(135deg, #071436, #102a70);
+      border-color:rgba(255,255,255,.12);
+    }
+
+    .card.accent{
+      background:linear-gradient(135deg, rgba(23,55,145,.1), rgba(74,123,208,.05)), #fff;
+    }
+
+    .card h3{
+      margin:0 0 10px;
+      font-size:24px;
+      line-height:1.05;
+      letter-spacing:-.045em;
+      color:#071436;
+    }
+
+    .card.dark h3{color:white}
+
+    .card p{
+      margin:0;
+      color:#5a6682;
+      font-size:15.5px;
+    }
+
+    .card.dark p{color:rgba(255,255,255,.74)}
+
+    .tag{
+      display:inline-flex;
+      width:max-content;
+      align-items:center;
+      border-radius:999px;
+      padding:7px 10px;
+      background:rgba(23,55,145,.08);
+      color:var(--blue);
+      font-size:12px;
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      margin-bottom:14px;
+    }
+
+    .card.dark .tag{
+      color:white;
+      background:rgba(255,255,255,.13);
+    }
+
+    .flow{
+      display:grid;
+      gap:12px;
+      margin-top:22px;
+    }
+
+    .flow-step{
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      padding:16px;
+      border-radius:20px;
+      background:white;
+      border:1px solid rgba(23,55,145,.12);
+    }
+
+    .num{
+      flex:0 0 38px;
+      width:38px;
+      height:38px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      color:white;
+      background:var(--blue);
+      font-weight:900;
+      box-shadow:0 14px 24px rgba(23,55,145,.2);
+    }
+
+    .flow-step b{
+      display:block;
+      color:#071436;
+      letter-spacing:-.02em;
+      margin-bottom:3px;
+    }
+
+    .flow-step small{
+      display:block;
+      color:#61708b;
+      font-size:14px;
+      line-height:1.35;
+    }
+
+    .economic{
+      display:grid;
+      gap:16px;
+    }
+
+    .share{
+      display:grid;
+      gap:12px;
+      border-radius:32px;
+      padding:22px;
+      background:#fff;
+      border:1px solid rgba(23,55,145,.12);
+      box-shadow:var(--shadow);
+    }
+
+    .bar{
+      height:26px;
+      border-radius:999px;
+      overflow:hidden;
+      display:flex;
+      background:#e6ebf7;
+      box-shadow:inset 0 0 0 1px rgba(23,55,145,.06);
+    }
+
+    .bar .b70{
+      width:70%;
+      background:linear-gradient(90deg, var(--blue), var(--blue-3));
+    }
+
+    .bar .b30{
+      width:30%;
+      background:linear-gradient(90deg, #aab9df, #d8e1f5);
+    }
+
+    .share-row{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:12px;
+    }
+
+    .share-item{
+      border-radius:22px;
+      background:#f7f9fe;
+      padding:16px;
+      border:1px solid rgba(23,55,145,.08);
+    }
+
+    .share-item strong{
+      display:block;
+      font-size:32px;
+      color:var(--blue);
+      letter-spacing:-.05em;
+      line-height:1;
+      margin-bottom:8px;
+    }
+
+    .share-item span{
+      display:block;
+      color:#56637c;
+      font-weight:700;
+      font-size:14px;
+    }
+
+    .chain{
+      display:grid;
+      gap:12px;
+    }
+
+    .chain-card{
+      padding:20px;
+      border-radius:24px;
+      background:white;
+      border:1px solid rgba(23,55,145,.12);
+      box-shadow:0 14px 30px rgba(10,25,70,.07);
+    }
+
+    .chain-card b{
+      display:block;
+      margin-bottom:8px;
+      font-size:18px;
+      color:#071436;
+      letter-spacing:-.03em;
+    }
+
+    .chain-card span{
+      color:#61708b;
+      font-size:14px;
+      font-weight:700;
+    }
+
+    .diagnosticar{
+      border-radius:36px;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,.2), transparent 22rem),
+        linear-gradient(135deg, #071436 0%, #173791 58%, #4A7BD0 100%);
+      color:white;
+      padding:26px;
+      box-shadow:var(--shadow);
+      position:relative;
+    }
+
+    .diagnosticar h2{color:white}
+    .diagnosticar .section-copy{color:rgba(255,255,255,.76)}
+
+    .big-number{
+      font-size:clamp(62px, 16vw, 132px);
+      line-height:.8;
+      letter-spacing:-.09em;
+      font-weight:950;
+      margin:26px 0 8px;
+    }
+
+    .diag-grid{
+      display:grid;
+      gap:14px;
+      margin-top:24px;
+    }
+
+    .diag-item{
+      border:1px solid rgba(255,255,255,.16);
+      background:rgba(255,255,255,.1);
+      border-radius:22px;
+      padding:18px;
+      backdrop-filter:blur(12px);
+    }
+
+    .diag-item b{
+      display:block;
+      font-size:18px;
+      margin-bottom:6px;
+      letter-spacing:-.025em;
+    }
+
+    .diag-item span{
+      color:rgba(255,255,255,.72);
+      font-size:14px;
+      line-height:1.35;
+    }
+
+    .roadmap{
+      counter-reset:phase;
+      display:grid;
+      gap:16px;
+    }
+
+    .phase{
+      counter-increment:phase;
+      position:relative;
+      padding:22px;
+      border-radius:28px;
+      background:white;
+      border:1px solid rgba(23,55,145,.12);
+      box-shadow:0 15px 40px rgba(10,25,70,.07);
+    }
+
+    .phase:before{
+      content:counter(phase);
+      display:grid;
+      place-items:center;
+      width:42px;
+      height:42px;
+      border-radius:15px;
+      background:var(--blue);
+      color:white;
+      font-weight:950;
+      margin-bottom:16px;
+      box-shadow:0 12px 24px rgba(23,55,145,.2);
+    }
+
+    .phase small{
+      color:var(--blue);
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+
+    .phase h3{
+      margin:7px 0 8px;
+      font-size:24px;
+      line-height:1.05;
+      letter-spacing:-.045em;
+    }
+
+    .phase p{margin:0;color:#5a6682}
+
+    .kpi-list{
+      display:grid;
+      gap:10px;
+    }
+
+    .kpi{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      border-radius:18px;
+      padding:13px 14px;
+      background:rgba(23,55,145,.06);
+      border:1px solid rgba(23,55,145,.1);
+      color:#263654;
+      font-weight:760;
+    }
+
+    .kpi:before{
+      content:"";
+      width:10px;
+      height:10px;
+      border-radius:999px;
+      background:var(--blue-3);
+      box-shadow:0 0 0 6px rgba(74,123,208,.12);
+      flex:0 0 auto;
+    }
+
+    .cta{
+      padding:64px 0 76px;
+    }
+
+    .cta-box{
+      border-radius:40px;
+      color:white;
+      background:
+        radial-gradient(circle at 78% 22%, rgba(74,123,208,.45), transparent 22rem),
+        linear-gradient(135deg, #071436, #173791);
+      padding:28px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .cta-box h2{color:white}
+
+    .cta-box p{
+      color:rgba(255,255,255,.76);
+      font-size:18px;
+      max-width:760px;
+    }
+
+    .closing-points{
+      display:grid;
+      gap:12px;
+      margin-top:24px;
+    }
+
+    .closing-points div{
+      padding:16px;
+      border-radius:22px;
+      background:rgba(255,255,255,.1);
+      border:1px solid rgba(255,255,255,.15);
+    }
+
+    .closing-points b{
+      display:block;
+      margin-bottom:4px;
+      font-size:18px;
+    }
+
+    footer{
+      padding:28px 0;
+      color:#64718b;
+      font-size:13px;
+      text-align:center;
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(18px);
+      animation:rise .75s ease forwards;
+    }
+
+    .reveal:nth-child(2){animation-delay:.08s}
+    .reveal:nth-child(3){animation-delay:.16s}
+    .reveal:nth-child(4){animation-delay:.24s}
+
+    @keyframes rise{
+      to{opacity:1; transform:none}
+    }
+
+    @keyframes float{
+      from{transform:translate3d(0,0,0) scale(1)}
+      to{transform:translate3d(-24px,-18px,0) scale(1.08)}
+    }
+
+    @media (min-width:720px){
+      .nav-links{display:flex}
+      .hero{padding:86px 0 58px}
+      .hero-grid{grid-template-columns:1.04fr .96fr}
+      .grid.two{grid-template-columns:repeat(2,1fr)}
+      .grid.three{grid-template-columns:repeat(3,1fr)}
+      .grid.four{grid-template-columns:repeat(2,1fr)}
+      .section-head{grid-template-columns:1fr .9fr;align-items:end}
+      .share-row{grid-template-columns:1fr 1fr}
+      .chain{
+        grid-template-columns:repeat(4,1fr);
+        align-items:stretch;
+      }
+      .diag-grid{grid-template-columns:repeat(2,1fr)}
+      .roadmap{grid-template-columns:repeat(3,1fr)}
+      .closing-points{grid-template-columns:repeat(3,1fr)}
+      .cta-box{padding:44px}
+      .diagnosticar{padding:42px}
+    }
+
+    @media (min-width:1040px){
+      .grid.four{grid-template-columns:repeat(4,1fr)}
+      .economic{grid-template-columns:1.08fr .92fr;align-items:stretch}
+      .chain{gap:16px}
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      *{scroll-behavior:auto !important; animation:none !important; transition:none !important}
+      .reveal{opacity:1; transform:none}
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#inicio">
+        <span class="brand-mark">B</span>
+        <span>Bastitta × Clínica del Niño</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#modelo">Modelo</a>
+        <a href="#impacto">Impacto</a>
+        <a href="#diagnosticar">Diagnosticar</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+
+      <a class="nav-cta" href="#cierre">Validar alcance</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow reveal">
+            <span class="dot"></span>
+            Propuesta estratégica
+          </span>
+
+          <h1 class="reveal">
+            Policonsultorios externos como motor de demanda clínica.
+          </h1>
+
+          <p class="lead reveal">
+            Bastitta asume la conducción integral del frente ambulatorio, aporta gestión y equipamiento, paga honorarios médicos y transforma la consulta externa en una plataforma de derivación, diagnóstico, internación y crecimiento comercial.
+          </p>
+
+          <div class="hero-actions reveal">
+            <a class="btn primary" href="#modelo">Ver modelo económico</a>
+            <a class="btn secondary" href="#diagnosticar">Ver sinergia Diagnosticar</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel reveal">
+          <div class="panel-label">Material para conversación ejecutiva</div>
+          <div class="panel-title">
+            Captura de valor directo + downstream asistencial.
+          </div>
+
+          <div class="split-card">
+            <div>
+              <b>70%</b>
+              <span>Bastitta: gestión, equipamiento, honorarios, control operativo.</span>
+            </div>
+            <div>
+              <b>30%</b>
+              <span>Clínica: infraestructura, marca, soporte y captura de servicios internos.</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="tesis">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Tesis ejecutiva</div>
+            <h2>El valor no está sólo en la consulta: está en la ruta completa del paciente.</h2>
+          </div>
+
+          <p class="section-copy">
+            La conducción unificada de policonsultorios permite ordenar agenda, profesionalizar la captación, reducir fricción operativa y convertir demanda ambulatoria en estudios, procedimientos, internaciones y nuevas líneas de facturación.
+          </p>
+        </div>
+
+        <div class="grid three">
+          <article class="card reveal">
+            <span class="tag">Demanda</span>
+            <h3>Más volumen ambulatorio.</h3>
+            <p>Campañas, call center, grilla médica, seguimiento de pacientes y activación de canales comerciales para incrementar consultas.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="tag">Conversión</span>
+            <h3>Más derivaciones internas.</h3>
+            <p>Circuitos diseñados para que cada consulta pueda generar estudios, interconsultas, prequirúrgicos, obstetricia e internación.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="tag">Margen</span>
+            <h3>Mayor rentabilidad global.</h3>
+            <p>La clínica participa del negocio ambulatorio y monetiza el efecto indirecto en diagnóstico por imágenes y camas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="modelo">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Arquitectura del negocio</div>
+            <h2>Un modelo simple, medible y alineado a resultados.</h2>
+          </div>
+
+          <p class="section-copy">
+            La clínica aporta infraestructura física, marca institucional, recurso humano de soporte y capacidad prestacional. Bastitta aporta conducción, equipamiento, gestión comercial, agenda, control operativo y pago de honorarios médicos.
+          </p>
+        </div>
+
+        <div class="economic">
+          <article class="share reveal">
+            <div class="bar">
+              <div class="b70"></div>
+              <div class="b30"></div>
+            </div>
+
+            <div class="share-row">
+              <div class="share-item">
+                <strong>70%</strong>
+                <span>Bastitta: absorbe honorarios médicos, dirección operativa, equipamiento, agenda, procesos y performance comercial.</span>
+              </div>
+
+              <div class="share-item">
+                <strong>30%</strong>
+                <span>Clínica del Niño: captura participación directa y monetiza servicios internos derivados desde consultorios.</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card dark reveal">
+            <span class="tag">Principio ejecutivo</span>
+            <h3>Un solo tablero de control.</h3>
+            <p>Agenda, médicos, productividad, campañas, derivación interna, diagnóstico por imágenes, internación y experiencia del paciente bajo una conducción operativa centralizada.</p>
+
+            <div class="flow">
+              <div class="flow-step">
+                <span class="num">1</span>
+                <div>
+                  <b>Ingreso</b>
+                  <small>Captación comercial, call center y admisión ordenada.</small>
+                </div>
+              </div>
+
+              <div class="flow-step">
+                <span class="num">2</span>
+                <div>
+                  <b>Atención</b>
+                  <small>Consulta médica con criterios de productividad y calidad.</small>
+                </div>
+              </div>
+
+              <div class="flow-step">
+                <span class="num">3</span>
+                <div>
+                  <b>Conversión</b>
+                  <small>Estudios, interconsultas, obstetricia, cirugía e internación.</small>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="impacto">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Impacto esperado</div>
+            <h2>La clínica participa del upside sin cargar con la conducción médica ambulatoria.</h2>
+          </div>
+
+          <p class="section-copy">
+            El frente ambulatorio se convierte en una unidad de generación de demanda para toda la clínica: más estudios, más cirugías, más derivación obstétrica, más pediatría y mayor utilización de infraestructura.
+          </p>
+        </div>
+
+        <div class="chain">
+          <div class="chain-card reveal">
+            <b>Consulta ambulatoria</b>
+            <span>Captación inicial, demanda espontánea, turnos programados y especialidades.</span>
+          </div>
+
+          <div class="chain-card reveal">
+            <b>Diagnóstico por imágenes</b>
+            <span>Activación de ecografía, mamografía y estudios derivados de consultorio.</span>
+          </div>
+
+          <div class="chain-card reveal">
+            <b>Derivación especializada</b>
+            <span>Obstetricia, adultos quirúrgicos, pediatría e interconsultas.</span>
+          </div>
+
+          <div class="chain-card reveal">
+            <b>Internación / cirugía</b>
+            <span>Mayor ocupación, mejor mix prestacional y facturación integral.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="imagenes">
+      <div class="wrap">
+        <div class="grid two">
+          <article class="card accent reveal">
+            <span class="tag">Diagnóstico por imágenes</span>
+            <h3>Palanca inmediata de margen.</h3>
+            <p>Los consultorios externos funcionan como canal natural para activar capacidad diagnóstica y convertir consultas en estudios dentro de la clínica.</p>
+
+            <div class="grid two" style="margin-top:18px">
+              <div class="share-item">
+                <strong>1</strong>
+                <span>Mamógrafo para campañas, screening, ginecología y convenios.</span>
+              </div>
+
+              <div class="share-item">
+                <strong>4</strong>
+                <span>Ecógrafos para gineco-obstétrico, pediátrico, abdominal y partes blandas.</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <span class="tag">Palancas comerciales</span>
+            <h3>Cómo se monetiza la capacidad instalada.</h3>
+
+            <div class="kpi-list">
+              <div class="kpi">Campañas por segmento y por especialidad.</div>
+              <div class="kpi">Agenda inteligente y cupos por línea de negocio.</div>
+              <div class="kpi">Recordatorios, confirmación y reducción de no-show.</div>
+              <div class="kpi">Seguimiento postconsulta para estudios e internación.</div>
+              <div class="kpi">Tablero de productividad médica y margen por servicio.</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="internacion">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Negocio ampliado</div>
+            <h2>Asesoramiento y acompañamiento en gestión de internación.</h2>
+          </div>
+
+          <p class="section-copy">
+            La alianza no se limita al policonsultorio. Bastitta colabora con la gerencia de la clínica en la organización de áreas estructurales para potenciar internación adulta, pediátrica y obstétrica.
+          </p>
+        </div>
+
+        <div class="grid three">
+          <article class="card reveal">
+            <span class="tag">Adultos</span>
+            <h3>Derivación clínica y quirúrgica.</h3>
+            <p>Identificación de oportunidades, articulación con médicos derivadores, prequirúrgicos, admisión y seguimiento administrativo.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="tag">Pediatría</span>
+            <h3>Continuidad asistencial.</h3>
+            <p>Ordenamiento entre guardia, consultorio externo, estudios, especialistas e internación cuando la complejidad lo requiere.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="tag">Obstetricia</span>
+            <h3>Captación y seguimiento.</h3>
+            <p>Controles, ecografías, derivación obstétrica, programación y fidelización del circuito madre-niño.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="diagnosticar">
+      <div class="wrap">
+        <div class="diagnosticar reveal">
+          <div class="section-head">
+            <div>
+              <div class="kicker" style="color:rgba(255,255,255,.78)">Motor Diagnosticar</div>
+              <h2>Una red externa de demanda para alimentar internación.</h2>
+            </div>
+
+            <p class="section-copy">
+              Bastitta incorpora un activo estratégico adicional: acciones comerciales y operativas para orientar y derivar hacia Clínica del Niño parte de las más de 30.000 consultas que gestiona Diagnosticar.
+            </p>
+          </div>
+
+          <div class="big-number">+30.000</div>
+
+          <p style="margin:0;color:rgba(255,255,255,.72);font-size:18px;max-width:740px">
+            Consultas como universo de demanda asistencial, seguimiento, derivación ordenada, estudios, interconsultas, prequirúrgicos e internación.
+          </p>
+
+          <div class="diag-grid">
+            <div class="diag-item">
+              <b>Criterios de derivación</b>
+              <span>Protocolos por patología, complejidad, disponibilidad de camas, especialidad y oportunidad comercial.</span>
+            </div>
+
+            <div class="diag-item">
+              <b>Gestión comercial médica</b>
+              <span>Relación con médicos derivadores, convenios, obras sociales, empresas y seguimiento administrativo.</span>
+            </div>
+
+            <div class="diag-item">
+              <b>Continuidad asistencial</b>
+              <span>Turno, estudio, interconsulta, prequirúrgico, programación y derivación a internación.</span>
+            </div>
+
+            <div class="diag-item">
+              <b>Captura de valor</b>
+              <span>Mayor ocupación, mejor mix prestacional, más facturación interna y fortalecimiento del ecosistema clínico.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gestion">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Gestión comercial médica</div>
+            <h2>Áreas estructurales que impactan en demanda, reputación y facturación.</h2>
+          </div>
+
+          <p class="section-copy">
+            Bastitta acompaña a la gerencia de Clínica del Niño en un esquema de profesionalización comercial, marketing médico y control de performance.
+          </p>
+        </div>
+
+        <div class="grid four">
+          <article class="card reveal">
+            <span class="tag">01</span>
+            <h3>Marketing & comunicación</h3>
+            <p>Posicionamiento, campañas, contenido médico, reputación digital, derivación online y comunicación institucional.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="tag">02</span>
+            <h3>Call center de turnos</h3>
+            <p>Scripts, conversión, confirmaciones, seguimiento, recupero de pacientes y experiencia de atención.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="tag">03</span>
+            <h3>Gerencia comercial</h3>
+            <p>Convenios, empresas, obras sociales, prepagas, médicos derivadores y acuerdos por línea prestacional.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="tag">04</span>
+            <h3>Inteligencia de negocio</h3>
+            <p>KPIs, margen por línea, agenda rentable, mix prestacional, tablero operativo y decisiones semanales.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gobernanza">
+      <div class="wrap">
+        <div class="grid two">
+          <article class="card dark reveal">
+            <span class="tag">Gobernanza</span>
+            <h3>Gestión con tablero, no con intuición.</h3>
+            <p>El modelo requiere un esquema liviano de reporting para tomar decisiones semanales y evitar que el crecimiento quede librado a la inercia.</p>
+          </article>
+
+          <article class="card reveal">
+            <span class="tag">KPIs sugeridos</span>
+
+            <div class="kpi-list">
+              <div class="kpi">Ocupación de agenda y tiempos de espera.</div>
+              <div class="kpi">Ausentismo, confirmaciones y reprogramaciones.</div>
+              <div class="kpi">Consultas, estudios e internaciones derivadas.</div>
+              <div class="kpi">Ingreso neto, honorarios y contribución marginal.</div>
+              <div class="kpi">Fuente de demanda, campañas y convenios.</div>
+              <div class="kpi">Reclamos, satisfacción y experiencia del paciente.</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Roadmap</div>
+            <h2>Implementación en 90 días, con escalamiento controlado.</h2>
+          </div>
+
+          <p class="section-copy">
+            Una transición ordenada permite capturar resultados sin tensionar la operación sanitaria existente.
+          </p>
+        </div>
+
+        <div class="roadmap">
+          <article class="phase reveal">
+            <small>0–30 días</small>
+            <h3>Diagnóstico operativo</h3>
+            <p>Mapa de especialidades, agenda, recursos, equipamiento, flujo de pacientes y oportunidades comerciales.</p>
+          </article>
+
+          <article class="phase reveal">
+            <small>31–60 días</small>
+            <h3>Activación comercial</h3>
+            <p>Call center, campañas, grilla médica, protocolos de derivación, imágenes y primeras rutas de internación.</p>
+          </article>
+
+          <article class="phase reveal">
+            <small>61–90 días</small>
+            <h3>Escalamiento controlado</h3>
+            <p>Tablero de KPIs, convenios, optimización de margen, gestión de internación y decisiones estratégicas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cierre" class="cta">
+      <div class="wrap">
+        <div class="cta-box reveal">
+          <div class="kicker" style="color:rgba(255,255,255,.76)">Cierre ejecutivo</div>
+
+          <h2>
+            La propuesta: Bastitta conduce el frente ambulatorio; la clínica captura valor directo e indirecto.
+          </h2>
+
+          <p>
+            El siguiente paso es validar alcance, especialidades iniciales, equipamiento, flujo administrativo, tablero de control y criterio de derivación desde Diagnosticar hacia internación.
+          </p>
+
+          <div class="closing-points">
+            <div>
+              <b>70% / 30%</b>
+              <span>Distribución base del negocio ambulatorio.</span>
+            </div>
+
+            <div>
+              <b>Honorarios y gestión</b>
+              <span>Bastitta asume conducción, equipamiento y pago médico.</span>
+            </div>
+
+            <div>
+              <b>Upside clínico</b>
+              <span>Más imágenes, más internación y más demanda desde Diagnosticar.</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn primary" style="background:white;color:var(--blue)" href="#modelo">
+              Revisar modelo
+            </a>
+
+            <a class="btn secondary" style="background:rgba(255,255,255,.1);color:white;border-color:rgba(255,255,255,.18);box-shadow:none" href="#inicio">
+              Volver al inicio
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Propuesta estratégica para conversación comercial — Bastitta × Clínica del Niño Quilmes
+  </footer>
+</body>
+</html>
